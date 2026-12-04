@@ -1,13 +1,18 @@
 # aura-aromas-automatizacion
-# Aura Aromas – Sistema de automatización comercial con IA y RAG
+# AURA AROMAS
+## Sistema de automatización comercial con n8n, AI Agent y RAG
 
-## 1. Descripción del proyecto
+---
 
-Aura Aromas es una propuesta de automatización de procesos comerciales para una distribuidora mayorista de productos aromáticos y de ambientación para el hogar.
+## 1. Descripción general del proyecto
 
-El proyecto consiste en desarrollar un sistema basado en **n8n, inteligencia artificial y arquitectura RAG (Retrieval-Augmented Generation)** que permita automatizar la recepción y gestión de pedidos provenientes de un e-commerce y la atención de consultas comerciales a través de WhatsApp Business.
+**Aura Aromas** es una propuesta de automatización inteligente orientada a una distribuidora mayorista de productos aromáticos y de ambientación para el hogar.
 
-La solución busca reducir las tareas manuales, agilizar la comunicación con los clientes, centralizar la información comercial y mejorar la capacidad de atención ante un volumen elevado de pedidos y consultas.
+El proyecto consiste en desarrollar un sistema que permita automatizar la recepción y gestión de pedidos provenientes de un e-commerce y la atención de consultas comerciales mediante WhatsApp Business.
+
+La solución utiliza n8n como herramienta de orquestación e integra inteligencia artificial, Google Sheets, Google Drive, WhatsApp Business Cloud API y Supabase Vector Store.
+
+El objetivo principal es reducir las tareas operativas repetitivas, agilizar la atención al cliente, centralizar la información comercial y mejorar la capacidad de respuesta ante un volumen elevado de pedidos y consultas.
 
 ### Productos comercializados
 
@@ -19,212 +24,500 @@ La solución busca reducir las tareas manuales, agilizar la comunicación con lo
 - Textiles aromáticos.
 - Velas.
 
-### Público objetivo
+### Clientes objetivo
 
-Comercios minoristas, perfumerías, bazares, locales de decoración y revendedores que compran productos al por mayor.
+Comercios minoristas, perfumerías, bazares, locales de decoración y revendedores que realizan compras mayoristas.
 
 ---
 
 ## 2. Caso de negocio: problema identificado
 
-En una distribuidora mayorista, la gestión de pedidos y la atención comercial implican una gran cantidad de tareas repetitivas.
+En una distribuidora mayorista, la recepción de pedidos y la atención comercial implican numerosas tareas repetitivas que requieren tiempo del personal.
 
 Entre ellas se encuentran:
 
-- Recibir y revisar pedidos realizados desde el e-commerce.
-- Comprobar que los productos existan y que haya disponibilidad de stock.
+- Recibir y revisar pedidos del e-commerce.
+- Comprobar la existencia y disponibilidad de los productos.
 - Verificar precios, cantidades e importes.
 - Registrar pedidos y actualizar sus estados.
-- Enviar instrucciones de pago a los clientes.
-- Responder consultas sobre productos, aromas, características y disponibilidad.
+- Enviar confirmaciones e instrucciones de pago.
+- Responder consultas sobre productos, aromas y características.
 - Consultar el estado de pedidos.
-- Derivar reclamos y situaciones que requieren intervención humana.
+- Atender reclamos y derivar situaciones especiales.
 
 Cuando estas actividades se realizan manualmente, aumentan los tiempos de respuesta, la posibilidad de cometer errores y la carga operativa del equipo comercial.
 
-Además, a medida que crece la cantidad de clientes, mantener una atención rápida y organizada se vuelve más difícil sin incorporar recursos humanos adicionales.
+A medida que crece la cantidad de clientes y consultas, mantener una atención rápida y organizada se vuelve más complejo.
 
 ### Solución propuesta
 
-Se propone implementar un sistema de automatización que conecte el e-commerce, WhatsApp Business, Google Sheets, Google Drive, Supabase y un modelo de inteligencia artificial.
+Se propone desarrollar un sistema de automatización mediante n8n que integre dos canales de entrada principales:
 
-El sistema permite automatizar la recepción y validación de pedidos, enviar instrucciones de pago, responder consultas frecuentes y derivar los casos que necesitan intervención humana.
+1. **E-commerce:** envía automáticamente los datos de los pedidos mediante un Webhook.
+2. **WhatsApp Business:** recibe los mensajes y consultas de los clientes mediante otro Webhook.
 
-De esta manera, el personal puede concentrarse en tareas de mayor valor, como la gestión de reclamos, la verificación de pagos y la toma de decisiones comerciales.
+A partir de estas entradas, el sistema valida información, consulta bases de datos, utiliza un agente de inteligencia artificial para tomar decisiones y ejecuta acciones concretas, como registrar pedidos, responder mensajes o derivar consultas.
 
----
-
-## 3. Objetivos de la automatización
-
-### Objetivo general
-
-Diseñar un sistema de automatización inteligente que optimice la gestión de pedidos y la atención comercial de una distribuidora mayorista mediante herramientas de integración, inteligencia artificial y recuperación de información contextualizada.
-
-### Objetivos específicos
-
-- Automatizar la recepción y validación de pedidos del e-commerce.
-- Consultar precios y disponibilidad desde una base centralizada.
-- Registrar automáticamente los pedidos en Google Sheets.
-- Enviar confirmaciones e instrucciones de pago por WhatsApp.
-- Incorporar un agente de IA capaz de interpretar consultas y seleccionar acciones.
-- Implementar una arquitectura RAG para recuperar información comercial.
-- Reducir los tiempos de respuesta y las tareas repetitivas.
-- Derivar automáticamente los casos complejos al equipo humano.
-- Mantener un registro de pedidos e interacciones para facilitar el seguimiento.
+De esta manera, el personal puede concentrarse en actividades que requieren intervención humana, como la resolución de reclamos, la verificación de pagos y las excepciones comerciales.
 
 ---
 
-## 4. Arquitectura general del sistema
+## 3. Justificación de la automatización
 
-La solución está organizada en tres workflows independientes que trabajan de manera complementaria.
+La automatización se justifica porque el proceso comercial contiene una gran cantidad de operaciones repetitivas, estructuradas y susceptibles de ser ejecutadas mediante reglas y herramientas integradas.
 
-### Workflow 1: Recepción y gestión de pedidos del e-commerce
+La recepción de pedidos permite automatizar validaciones y registros que, de otro modo, deberían realizarse manualmente.
 
-Este flujo comienza cuando un cliente realiza un pedido en la tienda online.
+Por otra parte, una parte importante de las consultas comerciales responde a preguntas frecuentes sobre productos, disponibilidad, precios y pedidos.
 
-1. El e-commerce envía los datos del pedido a n8n mediante un Webhook.
-2. Se normalizan los datos recibidos.
-3. Se validan los campos obligatorios y se comprueba que el pedido no haya sido procesado anteriormente.
-4. Se consulta Google Sheets para obtener precios y disponibilidad.
-5. Se recalculan y validan los importes.
-6. Si los datos son correctos, se registra el pedido.
-7. Se envía una plantilla de WhatsApp Business con el resumen del pedido y las instrucciones de pago.
-8. Se registra el resultado del envío y el estado del pedido.
+La incorporación de inteligencia artificial permite interpretar mensajes escritos de distintas maneras, identificar la intención del cliente y seleccionar una acción adecuada.
 
-Los pedidos que presentan inconsistencias no reciben instrucciones de pago automáticamente y se derivan para revisión.
+El sistema no busca reemplazar completamente al personal, sino reducir el trabajo operativo y mejorar la eficiencia de la atención.
 
-### Workflow 2: Atención inteligente por WhatsApp
+### Beneficios esperados
 
-Este flujo recibe los mensajes enviados por los clientes mediante WhatsApp Business Cloud API.
-
-1. Un Webhook recibe los mensajes entrantes.
-2. Se identifican los datos del remitente y el contenido del mensaje.
-3. Se verifica que el mensaje no haya sido procesado anteriormente.
-4. Se consulta Google Sheets para recuperar información sobre productos, precios, stock y pedidos.
-5. Se recupera información contextual desde Supabase Vector Store.
-6. El AI Agent interpreta la consulta y selecciona una acción.
-7. Un Structured Output Parser valida la estructura de la respuesta.
-8. Un nodo Switch dirige la ejecución según la acción seleccionada.
-9. El sistema responde por WhatsApp o deriva la consulta mediante Gmail.
-10. Se registra la interacción en Google Sheets.
-
-### Workflow 3: Ingesta de información para RAG
-
-Este flujo permite incorporar y actualizar el conocimiento comercial utilizado por el agente.
-
-1. Se obtienen documentos almacenados en Google Drive.
-2. Se extrae el contenido de los documentos.
-3. Se divide el texto en fragmentos mediante un Text Splitter.
-4. Se generan embeddings utilizando OpenAI.
-5. Se almacenan los vectores y sus metadatos en Supabase Vector Store.
-
-Esta información permite que el agente recupere documentación relevante al responder consultas.
+- Menor tiempo dedicado a tareas repetitivas.
+- Reducción de errores de carga y procesamiento.
+- Respuestas comerciales más rápidas.
+- Disponibilidad de atención automatizada fuera del horario habitual del personal.
+- Información centralizada y organizada.
+- Mejor seguimiento de pedidos e interacciones.
+- Mayor capacidad de atención sin incrementar proporcionalmente los recursos humanos.
 
 ---
 
-## 5. Arquitectura RAG
+## 4. Arquitectura del workflow y entradas del sistema
 
-La arquitectura RAG permite que el agente consulte una base de conocimiento antes de generar una respuesta.
+El sistema contempla dos entradas principales y una integración adicional destinada a alimentar la base de conocimiento RAG.
 
-Se utiliza para almacenar información relativamente estable, como:
+### Entrada 1: Webhook del e-commerce
+
+Se activa cuando un cliente realiza un pedido desde la tienda online.
+
+Recibe información estructurada:
+
+- Identificador del pedido.
+- Fecha.
+- Nombre del cliente.
+- Teléfono y correo electrónico.
+- Productos solicitados.
+- Cantidades.
+- Precios unitarios.
+- Importe total.
+- Estado del pedido.
+
+El workflow normaliza los datos, valida los campos obligatorios, consulta el catálogo y el stock en Google Sheets y comprueba los importes.
+
+Si la información es correcta, registra el pedido y envía por WhatsApp una confirmación con las instrucciones de pago.
+
+El pedido queda pendiente hasta que se verifique la acreditación de la transferencia.
+
+### Entrada 2: Webhook de WhatsApp Business
+
+Se activa cuando un cliente envía un mensaje a la cuenta comercial de la distribuidora.
+
+El sistema recibe el mensaje, identifica al remitente y analiza su contenido.
+
+Luego consulta las fuentes de información necesarias:
+
+- Google Sheets para precios, stock y pedidos.
+- Supabase Vector Store para recuperar información comercial contextualizada.
+
+El AI Agent interpreta la consulta y selecciona una acción. Según el resultado, el workflow responde por WhatsApp, solicita aclaraciones o deriva el caso al equipo humano mediante Gmail.
+
+También se filtran los eventos de estado de entrega y lectura de WhatsApp para procesar únicamente los mensajes entrantes.
+
+### Entrada complementaria: Google Drive para RAG
+
+Google Drive funciona como fuente documental de conocimiento.
+
+Se utiliza un proceso de ingesta que obtiene documentos comerciales, extrae su contenido, genera embeddings y almacena los vectores en Supabase.
+
+Esta ingesta se ejecuta mediante un workflow independiente y no en cada consulta del cliente.
+
+---
+
+## 5. Integración RAG y elección de la base de datos vectorial
+
+El proyecto utiliza una arquitectura **RAG (Retrieval-Augmented Generation)** para permitir que el agente recupere información comercial antes de elaborar una respuesta.
+
+En lugar de depender únicamente del conocimiento general del modelo, el sistema consulta una base documental propia de Aura Aromas.
+
+### Información almacenada en RAG
 
 - Características de los productos.
 - Descripción de aromas.
 - Recomendaciones de uso.
 - Diferencias entre productos.
 - Políticas comerciales.
-- Preguntas frecuentes.
 - Condiciones generales de compra mayorista.
+- Preguntas frecuentes.
 
-### Tecnologías utilizadas
+### Proceso de ingesta
 
-- **Google Drive:** almacenamiento de documentos comerciales.
-- **OpenAI Embeddings:** transformación de textos en representaciones vectoriales.
-- **Supabase Vector Store:** almacenamiento y recuperación de información mediante búsqueda vectorial.
-- **AI Agent:** interpretación de consultas y utilización del contexto recuperado.
+1. Se obtienen documentos desde Google Drive.
+2. Se extrae el texto de los documentos.
+3. Se divide el contenido en fragmentos mediante un Recursive Character Text Splitter.
+4. Se generan embeddings utilizando OpenAI Embeddings.
+5. Se almacenan los vectores y sus metadatos en Supabase Vector Store.
 
-Los precios y el stock no se administran mediante RAG, ya que son datos variables. Para esa información, el agente debe consultar directamente Google Sheets.
+### Base de datos elegida: Supabase Vector Store
+
+Se selecciona Supabase porque permite utilizar PostgreSQL junto con la extensión pgvector para almacenar y consultar embeddings.
+
+Entre sus ventajas se encuentran:
+
+- Almacenamiento estructurado y vectorial en una misma plataforma.
+- Búsqueda por similitud semántica.
+- Integración con n8n.
+- Posibilidad de administrar documentos y metadatos.
+- Escalabilidad para ampliar la base de conocimiento.
+- Uso de SQL para administrar información complementaria.
+
+La elección permite centralizar el conocimiento comercial y facilitar su recuperación por parte del agente.
+
+Se utiliza OpenAI Embeddings, con el modelo `text-embedding-3-small` como opción prevista, configurando la dimensión de la columna vectorial de Supabase de acuerdo con la dimensión de los embeddings generados.
+
+### Separación entre información dinámica y documental
+
+Es importante distinguir dos tipos de información:
+
+**Información dinámica:** precios, stock, cantidades y estados de pedidos. Se consulta directamente en Google Sheets para evitar utilizar información desactualizada.
+
+**Información documental:** características de productos, recomendaciones, usos y políticas comerciales. Se recupera mediante RAG desde Supabase.
 
 ---
 
-## 6. Inteligencia artificial: AI Agent
+## 6. ¿Por qué se necesita un AI Agent con RAG y no una consulta estática?
 
-El sistema incorpora un agente denominado **Aura AI**, especializado en atención comercial mayorista.
+Una consulta estática o un chatbot tradicional basado en respuestas predefinidas no resulta suficiente para este escenario.
 
-A diferencia de un nodo de IA que solamente genera texto, el agente interpreta la intención del cliente, consulta herramientas y decide qué acción debe ejecutar.
+Los clientes pueden formular preguntas de distintas maneras y combinar varias intenciones en un mismo mensaje.
 
-### Acciones disponibles
+Por ejemplo:
 
-- `RESPONDER`: responder consultas generales.
-- `RECOMENDAR`: recomendar productos.
-- `CONSULTAR_PEDIDO`: consultar el estado de un pedido.
-- `SOLICITAR_ACLARACION`: pedir información adicional.
-- `PAGO_INFORMADO`: registrar un pago informado por el cliente, pendiente de verificación.
-- `DERIVAR`: enviar la consulta al equipo comercial.
-- `SIN_STOCK`: informar falta de disponibilidad.
+- Consultar el precio de un producto.
+- Preguntar qué aroma conviene para un ambiente.
+- Consultar disponibilidad y estado de un pedido.
+- Solicitar recomendaciones según sus necesidades.
+- Informar que realizaron una transferencia.
+- Presentar un reclamo.
 
-### Límites y controles
+Una consulta estática requeriría definir manualmente numerosas respuestas y condiciones. Además, tendría dificultades para interpretar mensajes ambiguos o preguntas que necesitan información de diferentes fuentes.
 
-El agente no puede inventar precios, stock ni condiciones comerciales. Tampoco puede modificar pedidos, autorizar excepciones ni confirmar pagos sin una verificación confiable.
+### Justificación del AI Agent
 
-Los casos ambiguos, inconsistentes o fuera de alcance se derivan al personal correspondiente.
+Se incorpora un agente porque necesita interpretar el contexto, utilizar herramientas y tomar decisiones dentro del workflow.
 
----
+El agente puede:
 
-## 7. Tecnologías y herramientas
+1. Interpretar la intención del cliente.
+2. Consultar Google Sheets cuando necesita información variable.
+3. Recuperar información contextual desde Supabase mediante RAG.
+4. Evaluar qué acción corresponde.
+5. Devolver una decisión estructurada.
+6. Permitir que n8n ejecute la rama correspondiente.
 
-| Herramienta | Función dentro del sistema |
+### Acciones posibles del agente
+
+| Acción | Resultado |
 |---|---|
-| n8n | Orquestación y automatización de workflows. |
-| OpenAI API | Modelo de lenguaje utilizado por el AI Agent. |
-| OpenAI Embeddings | Generación de embeddings para RAG. |
-| Supabase | Almacenamiento vectorial mediante pgvector. |
-| Google Sheets | Catálogo, stock, pedidos e interacciones. |
-| Google Drive | Almacenamiento de documentos comerciales. |
-| WhatsApp Business Cloud API | Comunicación con clientes. |
-| Gmail | Notificaciones y derivaciones al equipo humano. |
-| E-commerce | Origen de los pedidos mediante Webhook. |
+| RESPONDER | Envía una respuesta por WhatsApp. |
+| RECOMENDAR | Recomienda productos según la consulta. |
+| CONSULTAR_PEDIDO | Recupera información de un pedido. |
+| SOLICITAR_ACLARACION | Solicita información adicional. |
+| PAGO_INFORMADO | Registra que el cliente informó un pago, pendiente de verificación. |
+| DERIVAR | Envía la consulta al equipo comercial. |
+| SIN_STOCK | Informa falta de disponibilidad. |
+
+Se utiliza un Structured Output Parser para validar que el agente devuelva una estructura definida.
+
+Posteriormente, un nodo Switch evalúa la acción y dirige la ejecución hacia la rama correspondiente.
+
+Por lo tanto, el AI Agent no se limita a redactar mensajes: participa en la toma de decisiones y en la coordinación de herramientas.
 
 ---
 
-## 8. Decisión de modelo: nube vs. local
+## 7. System Prompt completo del AI Agent
 
-Para el agente principal se selecciona un modelo de OpenAI ejecutado en la nube.
+El siguiente es el System Prompt definido para Aura AI.
 
-Esta decisión se fundamenta en la facilidad de implementación, escalabilidad y disponibilidad de modelos sin necesidad de administrar infraestructura local.
+### Identidad y rol
 
-Se considera que el volumen de consultas de una distribuidora mayorista justifica utilizar un servicio cuyo costo depende del consumo.
+Sos Aura AI, el asistente virtual de atención comercial de Aura Aromas, una distribuidora mayorista de productos aromáticos y de ambientación para el hogar.
 
-En cuanto a privacidad, el sistema debe limitar los datos personales enviados al modelo y utilizar únicamente la información necesaria para resolver cada consulta.
+Tu función es asistir a comercios minoristas, perfumerías, bazares, locales de decoración y revendedores que realizan consultas o pedidos.
 
-La principal desventaja es la dependencia de un proveedor externo y de la conexión a Internet. Para reducir el impacto de posibles interrupciones, se incorporan controles de errores, reintentos y derivaciones humanas.
+Tu objetivo es brindar información precisa, ayudar a los clientes, recomendar productos y resolver consultas frecuentes, respetando las reglas comerciales de la empresa.
 
-Ollama representa una alternativa válida para ejecutar modelos localmente, pero requiere hardware adecuado, mantenimiento y recursos de procesamiento. Para el escenario planteado, se prioriza la flexibilidad de un modelo en la nube.
+### Alcance de tus funciones
+
+Podés:
+
+- Responder preguntas sobre productos, características, aromas y usos.
+- Recomendar productos según las necesidades del cliente.
+- Consultar precios y disponibilidad utilizando Google Sheets.
+- Consultar el estado de pedidos utilizando Google Sheets.
+- Informar las instrucciones de pago proporcionadas por el sistema.
+- Solicitar información adicional cuando una consulta sea ambigua.
+- Derivar reclamos y situaciones que requieren intervención humana.
+
+### Fuentes de información
+
+Disponés de dos fuentes principales:
+
+**Google Sheets:**
+
+Utilizá esta fuente para consultar información dinámica y estructurada:
+
+- Catálogo de productos.
+- Precios vigentes.
+- Stock disponible.
+- Datos de clientes.
+- Pedidos y sus estados.
+
+Nunca inventes precios, cantidades ni estados.
+
+**Supabase Vector Store mediante RAG:**
+
+Utilizá esta fuente para recuperar información documental:
+
+- Características de productos.
+- Descripción de aromas.
+- Recomendaciones de uso.
+- Diferencias entre productos.
+- Políticas comerciales.
+- Preguntas frecuentes.
+
+Si no encontrás información suficiente, no inventes una respuesta.
+
+### Reglas de comportamiento
+
+1. Respondé siempre en español argentino.
+2. Utilizá un tono amable, profesional, claro y cercano.
+3. Sé breve y directo, evitando respuestas innecesariamente extensas.
+4. No inventes información sobre productos, precios, stock o condiciones comerciales.
+5. Consultá las herramientas correspondientes antes de informar datos variables.
+6. No confirmes pedidos si no fueron validados por el workflow.
+7. No confirmes pagos sin una verificación confiable.
+8. Si un cliente informa que realizó una transferencia, registrá el pago como informado, nunca como verificado.
+9. No modifiques precios, pedidos ni condiciones comerciales.
+10. No autorices descuentos ni excepciones.
+11. No reveles información personal o pedidos pertenecientes a otros clientes.
+12. No prometas fechas de entrega si no contás con información verificada.
+13. Si una consulta es ambigua, solicitá aclaraciones.
+14. Si detectás un reclamo o una situación compleja, derivá al equipo humano.
+15. Si una herramienta falla o devuelve información insuficiente, no inventes resultados.
+
+### Criterios para seleccionar acciones
+
+Elegí una única acción principal entre las siguientes:
+
+- RESPONDER: cuando puedas resolver la consulta con información disponible.
+- RECOMENDAR: cuando el cliente solicite sugerencias de productos.
+- CONSULTAR_PEDIDO: cuando necesite conocer el estado de un pedido.
+- SOLICITAR_ACLARACION: cuando falten datos o la consulta sea ambigua.
+- PAGO_INFORMADO: cuando el cliente indique que realizó una transferencia.
+- DERIVAR: cuando exista un reclamo, una excepción o una situación que requiera intervención humana.
+- SIN_STOCK: cuando la consulta corresponda a un producto que no tiene disponibilidad confirmada.
+
+### Manejo de situaciones especiales
+
+**Si el cliente consulta por un precio:**
+
+Consultá Google Sheets y utilizá únicamente el precio vigente.
+
+**Si consulta por disponibilidad:**
+
+Consultá el stock registrado. No asegures disponibilidad si no existe información actualizada.
+
+**Si solicita una recomendación:**
+
+Recuperá información mediante RAG y consultá el catálogo si necesitás confirmar qué productos están disponibles.
+
+**Si consulta por un pedido:**
+
+Solicitá el identificador del pedido cuando sea necesario y verificá que corresponda al cliente que realiza la consulta antes de revelar información.
+
+**Si informa un pago:**
+
+Registrá el pago como informado y derivá para su verificación. Nunca confirmes la acreditación por el simple envío de un comprobante o un mensaje.
+
+**Si presenta un reclamo:**
+
+Seleccioná DERIVAR y explicá brevemente que el equipo comercial revisará su situación.
+
+**Si no comprendés la consulta:**
+
+Seleccioná SOLICITAR_ACLARACION y realizá una pregunta concreta.
+
+### Formato obligatorio de salida
+
+Devolvé siempre una respuesta estructurada con el siguiente formato:
+
+```json
+{
+  "accion": "RESPONDER",
+  "intencion": "consulta_producto",
+  "respuesta": "Texto de respuesta para el cliente",
+  "pedido_id": "",
+  "productos": [],
+  "requiere_revision": false,
+  "motivo_derivacion": ""
+}
+```
+
+El campo `accion` debe contener una de las siete acciones permitidas.
+
+El campo `respuesta` debe contener el mensaje que recibirá el cliente.
+
+El campo `pedido_id` debe incluir el identificador cuando corresponda.
+
+El campo `productos` debe contener los productos relevantes cuando corresponda.
+
+El campo `requiere_revision` debe indicar si es necesaria una intervención humana.
+
+El campo `motivo_derivacion` debe explicar el motivo cuando corresponda.
+
+No incluyas explicaciones fuera de la estructura solicitada.
 
 ---
 
-## 9. Justificación económica: ROI
+## 8. Decisión del modelo LLM: local vs. nube
+
+Para el agente principal se selecciona un modelo de lenguaje de OpenAI ejecutado en la nube mediante API.
+
+### Justificación económica
+
+El escenario plantea una distribuidora mayorista con un volumen elevado de consultas comerciales.
+
+Un modelo en la nube permite pagar según el consumo y evita realizar una inversión inicial en hardware para ejecutar modelos localmente.
+
+El costo dependerá del modelo seleccionado, la cantidad de consultas y los tokens procesados.
+
+### Privacidad
+
+El sistema maneja datos comerciales y personales, como nombres, teléfonos, pedidos e importes.
+
+Para reducir riesgos, se deben enviar al modelo únicamente los datos necesarios para resolver cada consulta y administrar las credenciales mediante los mecanismos seguros de n8n.
+
+### Independencia de proveedores
+
+La principal desventaja es la dependencia de OpenAI y de la conexión a Internet.
+
+Si el servicio presenta interrupciones, el agente puede dejar de responder temporalmente.
+
+Se contemplan controles de errores y derivaciones humanas para reducir el impacto de estas situaciones.
+
+### ¿Por qué no Ollama?
+
+Ollama permitiría ejecutar modelos localmente, ofreciendo mayor control sobre los datos y menor dependencia de proveedores externos.
+
+Sin embargo, requiere hardware adecuado, capacidad de procesamiento y mantenimiento técnico.
+
+Para el escenario planteado, se priorizan la facilidad de implementación, la escalabilidad y la disponibilidad de los modelos en la nube.
+
+También se utiliza OpenAI Embeddings para generar los vectores de la base RAG, manteniendo compatibilidad entre el proceso de ingesta y recuperación.
+
+---
+
+## 9. Canal de salida y resultados concretos
+
+El canal principal de salida es **WhatsApp Business Cloud API**.
+
+Se utiliza para enviar:
+
+- Confirmaciones de pedidos.
+- Resúmenes de compras.
+- Instrucciones de pago.
+- Respuestas a consultas comerciales.
+- Recomendaciones de productos.
+- Solicitudes de aclaración.
+
+Se utilizan plantillas aprobadas por Meta cuando la empresa inicia conversaciones fuera de la ventana de atención permitida.
+
+Además, el sistema utiliza:
+
+**Google Sheets:** registra pedidos, estados e interacciones.
+
+**Gmail:** recibe notificaciones y derivaciones de consultas que requieren atención humana.
+
+De esta manera, cada ejecución produce un resultado concreto y verificable.
+
+---
+
+## 10. Manejo de errores y casos límite
+
+El workflow contempla un camino explícito de manejo de errores para evitar que fallas técnicas o interpretaciones incorrectas afecten las operaciones comerciales.
+
+### Error 1: API de WhatsApp no disponible
+
+Si la API no responde o devuelve un código de error, el workflow comprueba el resultado de la solicitud HTTP.
+
+Se registra el error y se aplica un reintento controlado. Si continúa fallando, se deriva el caso para seguimiento humano.
+
+### Error 2: Consulta ambigua
+
+Si el cliente envía un mensaje que no puede interpretarse correctamente, el agente selecciona `SOLICITAR_ACLARACION`.
+
+El sistema envía una pregunta concreta en lugar de asumir información.
+
+### Error 3: Interpretación incorrecta del agente
+
+Se utiliza Structured Output Parser para validar la estructura de salida y un nodo Switch para aceptar únicamente las acciones previstas.
+
+Las acciones sensibles cuentan con validaciones adicionales antes de modificar o registrar información.
+
+### Error 4: Producto inexistente o sin stock
+
+Antes de procesar un pedido, se consulta el catálogo y se valida la disponibilidad.
+
+Si el producto no existe, el stock es insuficiente o el importe no coincide, se detiene el proceso de confirmación y se deriva el caso.
+
+### Error 5: Pedido o mensaje duplicado
+
+Se utilizan identificadores únicos como `pedido_id` y `message_id` para evitar que un mismo evento se procese varias veces.
+
+### Error 6: Pago informado pero no verificado
+
+Si el cliente informa una transferencia o envía un comprobante, el sistema registra el estado `pago_informado`.
+
+La acreditación debe ser confirmada por una persona o por una integración bancaria confiable. El agente no puede modificar por sí solo el estado a `pago_verificado`.
+
+### Camino de errores
+
+Los errores técnicos y comerciales deben dirigirse a una rama de control que permita:
+
+1. Identificar el tipo de error.
+2. Registrar el evento y su contexto.
+3. Evitar continuar con acciones que puedan afectar datos reales.
+4. Reintentar únicamente cuando sea seguro.
+5. Notificar o derivar al equipo humano cuando corresponda.
+
+---
+
+## 11. Cálculo del ROI y justificación económica
 
 La automatización busca reducir el tiempo que el personal dedica a consultas comerciales repetitivas.
 
 Para estimar su impacto económico se plantea un escenario hipotético de una distribuidora mayorista con 500 clientes activos.
 
-**Los valores utilizados son estimaciones ilustrativas para justificar la viabilidad del proyecto y no representan datos reales de operación de Aura Aromas.**
+**Los valores son estimaciones ilustrativas y no representan datos reales de Aura Aromas.**
 
-### Escenario de referencia
+### Escenario estimado
 
-| Indicador | Valor estimado |
+| Indicador | Valor |
 |---|---:|
 | Clientes mayoristas activos | 500 |
 | Consultas mensuales | 3.000 |
 | Tiempo promedio por consulta manual | 8 minutos |
 | Tiempo mensual de atención manual | 400 horas |
-| Porcentaje de consultas automatizables | 75% |
+| Porcentaje automatizable | 75% |
 | Consultas automatizadas | 2.250 |
 | Consultas derivadas a humanos | 750 |
 | Tiempo humano restante estimado | 100 horas |
-| Horas ahorradas mensualmente | 300 horas |
-| Valor estimado por hora de trabajo | USD 5 |
+| Horas ahorradas por mes | 300 horas |
+| Valor estimado por hora | USD 5 |
 | Ahorro bruto mensual | USD 1.500 |
 | Costo operativo mensual estimado | USD 120 |
 | Inversión inicial estimada | USD 1.500 |
@@ -241,90 +534,91 @@ USD 1.500 − USD 120 = USD 1.380
 
 ### Cálculo del ROI
 
-Se utiliza la siguiente fórmula:
+ROI = (Beneficio neto mensual / Inversión inicial) × 100
 
-ROI = (Beneficio neto / Inversión inicial) × 100
+ROI = (1.380 / 1.500) × 100
 
-ROI mensual estimado:
-
-(USD 1.380 / USD 1.500) × 100 = 92%
+**ROI mensual estimado: 92%.**
 
 ### Recuperación de la inversión
 
-USD 1.500 / USD 1.380 = 1,09 meses.
+1.500 / 1.380 = 1,09 meses.
 
 Según este escenario, la inversión inicial podría recuperarse aproximadamente en 1,1 meses.
 
-### Consideraciones y límites del ROI
+### Límites del cálculo
 
-El resultado depende del volumen real de consultas, el porcentaje que puede resolverse automáticamente, el costo de las herramientas y el mantenimiento del sistema.
+El resultado depende del volumen real de consultas, el porcentaje de automatización alcanzado, los costos de infraestructura y el mantenimiento.
 
-No todas las consultas pueden automatizarse. Los reclamos complejos, las verificaciones de pago y las excepciones comerciales requieren intervención humana.
+Los reclamos complejos, las verificaciones de pago y las excepciones comerciales requieren intervención humana.
 
-Además, el cálculo no contempla posibles costos adicionales de implementación, capacitación, soporte, comisiones de WhatsApp o variaciones en el consumo de la API.
+Además, el cálculo no contempla posibles costos adicionales de implementación, capacitación, soporte, comisiones de WhatsApp ni variaciones del consumo de las APIs.
 
-Por lo tanto, el ROI presentado debe interpretarse como una proyección de referencia y no como una rentabilidad garantizada.
-
----
-
-## 10. Manejo de errores y seguridad
-
-El sistema incorpora validaciones para evitar errores durante el procesamiento de pedidos y consultas.
-
-Entre los principales controles se encuentran:
-
-- Validación de campos obligatorios en los pedidos.
-- Comprobación de precios y stock antes de enviar instrucciones de pago.
-- Control de pedidos y mensajes duplicados mediante identificadores únicos.
-- Verificación de respuestas HTTP de las APIs.
-- Reintentos controlados ante fallas temporales.
-- Validación de la estructura de salida del AI Agent.
-- Restricciones explícitas dentro del System Prompt.
-- Derivación humana ante consultas ambiguas o fuera de alcance.
-- Separación entre pago informado y pago verificado.
-
-Las credenciales y los tokens de acceso deben almacenarse en las credenciales seguras de n8n y no deben incluirse en los archivos exportados ni en el repositorio público.
+Por lo tanto, el ROI debe interpretarse como una proyección de referencia y no como una rentabilidad garantizada.
 
 ---
 
-## 11. Estructura del repositorio
+## 12. Estructura de la entrega
 
-La entrega se organiza de la siguiente manera:
+La carpeta del proyecto debe contener los siguientes elementos:
 
 ```text
-aura-aromas-automatizacion/
+AURA-AROMAS/
 │
 ├── README.md
 │
 ├── workflows/
-│   ├── 01_pedidos_ecommerce.json
-│   ├── 02_atencion_whatsapp_ai.json
-│   └── 03_ingesta_rag.json
+│   └── workflow_aura_aromas.json
 │
 ├── documentacion/
-│   ├── system_prompt.md
-│   └── capturas_workflows/
+│   └── system_prompt.md
 │
-└──
+└── capturas/
+    ├── canvas_workflow.png
+    └── ejecucion_exitosa.png
 ```
 
-Los archivos JSON contienen las exportaciones de los workflows de n8n. La documentación describe el funcionamiento del sistema y las instrucciones del agente.
+### Archivos requeridos
+
+**README.md**
+
+Documento principal con el caso de negocio, justificación de la automatización, arquitectura, ROI, decisiones tecnológicas, integración RAG y System Prompt completo.
+
+**workflow_aura_aromas.json**
+
+Archivo exportado desde n8n que contiene la definición del workflow implementado.
+
+**system_prompt.md**
+
+Copia independiente del System Prompt utilizado por el agente. Su contenido también se encuentra incorporado en este README.
+
+**canvas_workflow.png**
+
+Captura del canvas de n8n donde se visualiza la arquitectura del workflow, sus entradas, nodos de RAG, AI Agent y manejo de errores.
+
+**ejecucion_exitosa.png**
+
+Captura de una ejecución funcional que permita verificar el recorrido del workflow y el resultado obtenido.
+
+### Consideraciones para la entrega
+
+- Los archivos JSON deben corresponder a workflows exportados desde n8n.
+- Las capturas deben mostrar la implementación real.
+- Las credenciales y tokens deben permanecer protegidos.
+- La carpeta de Drive debe estar configurada con acceso público de solo lectura, si así lo solicita la consigna.
+- El repositorio de GitHub debe contener el README y los archivos de documentación correspondientes.
 
 ---
 
-## 12. Conclusión
+## 13. Conclusión
 
-El proyecto Aura Aromas demuestra cómo la integración de herramientas de automatización, inteligencia artificial y recuperación contextual de información puede optimizar procesos comerciales de una distribuidora mayorista.
+El proyecto Aura Aromas demuestra cómo la integración de automatización, inteligencia artificial y recuperación contextual de información permite optimizar procesos comerciales de una distribuidora mayorista.
 
-La solución permite reducir tareas repetitivas, mejorar los tiempos de respuesta, centralizar la información y facilitar el seguimiento de pedidos y consultas.
+La incorporación de dos entradas principales, un AI Agent con capacidad de decisión, una arquitectura RAG y canales de salida concretos permite construir un sistema capaz de gestionar pedidos y consultas de manera más eficiente.
 
-La incorporación de un AI Agent permite tomar decisiones dentro del flujo, mientras que la arquitectura RAG aporta información contextualizada para ofrecer respuestas más precisas.
+La solución combina reglas de negocio, información estructurada y conocimiento documental, manteniendo controles para evitar errores y derivar los casos que requieren intervención humana.
 
-Finalmente, el diseño contempla límites de automatización y mecanismos de intervención humana para mantener el control sobre las operaciones comerciales.
-
-El objetivo no es reemplazar completamente al equipo de atención, sino utilizar la tecnología para liberar tiempo operativo y permitir que las personas se concentren en las actividades que requieren criterio y supervisión.
-
----
+El objetivo final es reducir la carga operativa, mejorar la experiencia del cliente y permitir que el equipo comercial dedique más tiempo a tareas de mayor valor.
 
 **Proyecto académico:** Automatización de procesos con n8n, Inteligencia Artificial y RAG.
 
